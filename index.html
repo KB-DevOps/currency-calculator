@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Transfer Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+        <h1 class="text-2xl font-bold text-center mb-6">Currency Transfer Calculator</h1>
+        <div class="mb-4">
+            <label for="amount" class="block text-sm font-medium text-gray-700">Enter Sending Amount ($)</label>
+            <input type="number" id="amount" class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. 100" min="0" step="0.01">
+        </div>
+        <button onclick="calculate()" class="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700">Calculate</button>
+        <div id="result" class="mt-6 hidden">
+            <h2 class="text-lg font-semibold text-center">Transaction Details</h2>
+            <div class="mt-4 p-4 bg-gray-50 rounded-md">
+                <p id="amountSent" class="text-gray-700"></p>
+                <p id="taxCharged" class="text-gray-700"></p>
+                <p id="transferFees" class="text-gray-700"></p>
+                <p id="totalCharged" class="text-gray-700"></p>
+                <p id="amountReceived" class="text-gray-700"></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function calculate() {
+            const amountInput = document.getElementById('amount').value;
+            const amountToBeSent = parseFloat(amountInput);
+            
+            if (isNaN(amountToBeSent) || amountToBeSent <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            const currencyExchange = 600;
+            const transferRate = 0.02;
+            const taxRate = 0.01;
+
+            const totalFees = transferRate * amountToBeSent;
+            const totalTax = taxRate * amountToBeSent;
+            const amountToBeReceived = amountToBeSent * currencyExchange;
+            const totalCharges = amountToBeSent + totalFees + totalTax;
+
+            document.getElementById('amountSent').textContent = `Amount to be sent: $${amountToBeSent.toFixed(2)}`;
+            document.getElementById('taxCharged').textContent = `Tax to be charged: $${totalTax.toFixed(2)}`;
+            document.getElementById('transferFees').textContent = `Transfer fees: $${totalFees.toFixed(2)}`;
+            document.getElementById('totalCharged').textContent = `Amount to be charged: $${totalCharges.toFixed(2)}`;
+            document.getElementById('amountReceived').textContent = `Amount to be received: ${amountToBeReceived.toFixed(2)} CFA`;
+
+            document.getElementById('result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
